@@ -1,13 +1,11 @@
 "use client";
-export const dynamic = "force-dynamic";
-import { useState, useEffect, useRef } from "react";
+import { use, useState, useEffect, useRef } from "react";
 import { supabase } from "@/lib/supabase";
-import { useParams } from "next/navigation";
 import { Lock, Clock, Share2, MessageCircle, Play, Pause, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-export default function MessagePage() {
-  const { id } = useParams();
+export default function MessagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
   const [msg, setMsg] = useState<any>(null);
   const [replies, setReplies] = useState<any[]>([]);
   const [replyText, setReplyText] = useState("");
